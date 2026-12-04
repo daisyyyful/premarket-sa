@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en"><head><meta name="robots" content="noindex, nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Situational Awareness 12/3</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root { --paper:#F5F3EF; --card:#FFFFFF; --ink:#16140F; --soft:#4A463E; --mute:#8C8577; --line:#E3DED5; --accent:#56B0E0; --accent-ink:#2A7FB0; --tint:#E8F5FC;
+  --sans:"DM Sans","Helvetica Neue","Segoe UI",system-ui,sans-serif; --mono:"DM Mono","IBM Plex Mono",ui-monospace,Consolas,monospace; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --paper:#1A1916; --card:#23221E; --ink:#F2EFE9; --soft:#CFC9BE; --mute:#9A9284; --line:#36332D; --accent:#8FD0F5; --accent-ink:#8FD0F5; --tint:#1C3140; color-scheme:dark; } }
+:root[data-theme="dark"] { --paper:#1A1916; --card:#23221E; --ink:#F2EFE9; --soft:#CFC9BE; --mute:#9A9284; --line:#36332D; --accent:#8FD0F5; --accent-ink:#8FD0F5; --tint:#1C3140; color-scheme:dark; }
+html { background: var(--paper); }
+body { background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.65; margin: 0;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 48px 64px; }
+.wrap { max-width: 760px; margin: 0 auto; }
+img.chart { max-width: 100%; height: auto; display: block; margin: 8px 0 14px; border-radius: 6px; }
+.masthead .eyebrow { margin-bottom: 14px; }
+h1 { font-weight: 700; font-size: clamp(2.1rem, 6vw, 3.1rem); line-height: 1.04; letter-spacing: -0.03em; margin: 0; text-wrap: balance; }
+.date { color: var(--mute); font-family: var(--mono); font-size: .82rem; letter-spacing: .08em; margin-top: 10px; }
+.eyebrow { font-family: var(--mono); font-size: .72rem; text-transform: uppercase; letter-spacing: .2em; color: var(--mute); }
+.eyebrow::before { content: "— "; }
+.lead { margin: 36px 0 28px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px 26px; }
+.lead-text { font-size: 1.3rem; font-weight: 600; letter-spacing: -0.01em; line-height: 1.4; margin: 10px 0 8px; }
+.lead-text .dot { color: var(--mute); font-weight: 400; }
+.lead-sub { font-family: var(--mono); font-size: .8rem; color: var(--soft); margin: 0; }
+p { margin: .6em 0; }
+.item { margin: 1.5em 0 .3em; }
+.label { font-family: var(--mono); font-size: .78rem; font-weight: 500; letter-spacing: .1em; color: var(--accent-ink); margin-right: .2em; }
+strong { font-weight: 700; }
+em { font-style: normal; }
+ul { margin: .3em 0 .6em; padding-left: 1.2em; } li { margin: .15em 0; } li::marker { color: var(--mute); }
+li > p { margin: 0; }
+a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+a:hover { border-bottom-color: var(--accent); }
+mark { background: var(--tint); color: var(--ink); font-weight: 600; padding: .05em .35em; border-radius: 4px; }
+hr.rule { border: none; border-top: 1px solid var(--line); margin: 40px 0 8px; }
+h2.section { font-family: var(--mono); font-size: .74rem; font-weight: 400; text-transform: uppercase; letter-spacing: .2em; color: var(--mute); margin: 48px 0 14px; }
+h2.section::before { content: "— "; }
+.tw { overflow-x: auto; margin: .6em 0 1em; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+table { border-collapse: collapse; width: 100%; font-size: .86rem; }
+th, td { text-align: left; vertical-align: top; padding: .55em .9em; border-bottom: 1px solid var(--line); }
+tr:last-child td { border-bottom: none; }
+th { font-family: var(--mono); font-size: .68rem; font-weight: 400; text-transform: uppercase; letter-spacing: .14em; color: var(--mute); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px 22px; margin: 18px 0; }
+.card td:last-child { min-width: 15em; }
+.card .tw { border: none; border-radius: 0; margin: .4em 0 .8em; background: transparent; }
+.card p strong:only-child { font-family: var(--mono); font-size: .74rem; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--soft); }
+.focus-title { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.01em; margin: 28px 0 2px; }
+footer p { margin: .3em 0; } .credit { color: var(--soft); } footer a { color: inherit; }
+footer { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--mute); font-family: var(--mono); font-size: .72rem; letter-spacing: .04em; }
+@media print { body { padding: 0; font-size: 10.5pt; } .wrap { max-width: none; } .lead, .card, .tw, table { break-inside: avoid; } h2.section { break-after: avoid; } a { border: none; } }
+</style></head><body>
+<div class="wrap"><header class="masthead"><div class="eyebrow">Pre-market brief</div><h1>Situational Awareness</h1><div class="date">Thursday, December 3, 2026</div></header>
+<section class="lead"><div class="eyebrow">Regime</div><p class="lead-text">QQQ Bear <span class='dot'>·</span> day 19 under the 200 <span class='dot'>·</span> potential bounce day 8 <span class='dot'>·</span> bounce since Nov 20 (+9.5% since Nov 20)</p><p class="lead-sub">Other indexes: SPY Bear · IWM Bear · DJI Bear</p><p class="lead-sub">Pre-market at 9:15 AM ET (vs the Wed close): QQQ -0.4% · SPY -0.6% · IWM -0.7% · DJI (via DIA) -0.8% · VIX 19.99 at 9:15 AM (Wed close 18.37)</p></section>
+<p class="item"><span class="label">OVERNIGHT</span> · since the Wed close</p>
+<ul>
+<li>Bitcoin falls ~13% intraday to below $53K, biggest one-day drop since FTX; &gt;$1B of leveraged longs liquidated, after NSA/CISA post-quantum cryptography warnings · <em><a href="https://www.tradingview.com/news/cryptobriefing:0e4aecb77094b:0-bitcoin-falls-13-66-its-biggest-one-day-drop-since-ftx/" target="_blank" rel="noopener">Crypto Briefing via TradingView</a></em></li>
+<li>Total value of crypto assets drops below $2 trillion · <em><a href="https://www.tradingview.com/news/DJN_DN20261203005165:0-total-value-of-crypto-assets-drops-below-2-trillion-wsj/" target="_blank" rel="noopener">WSJ / Dow Jones via TradingView</a></em></li>
+<li>Stocks fall and bitcoin tumbles as security and Nvidia fears weigh (Nvidia -3% Wed on DOJ chip-smuggling subpoenas) · <em><a href="https://www.tradingview.com/news/reuters.com,2026:newsml_L1N47E0HF:0-stocks-fall-and-bitcoin-tumbles-as-security-and-nvidia-fears-weigh/" target="_blank" rel="noopener">Reuters via TradingView</a></em></li>
+<li>Salesforce -9% pre-market after Q3 report; Snowflake also reported after Wednesday's close · <em><a href="https://stockanalysis.com/stocks/earnings-calendar/" target="_blank" rel="noopener">TradingView quotes + StockAnalysis calendar</a></em></li>
+<li><strong>Global:</strong> <mark>Japan (Nikkei 225) +1.6%</mark> · <mark>Korea (KOSPI) +3.2%</mark> · <mark>Taiwan (TAIEX) +1.9%</mark> · Hong Kong (Hang Seng) -0.6% · China (Shanghai) -0.1% · Germany (DAX) -0.1% · France (CAC 40) +0.2% · UK (FTSE 100) +0.1% · Europe (STOXX 600) +0.0%<ul>
+<li>KOSPI +3.2%, Taiwan +1.9%, Nikkei +1.6% close higher while US futures and crypto slide · <em><a href="https://www.tradingview.com/symbols/TVC-KOSPI/" target="_blank" rel="noopener">TradingView quotes</a></em></li>
+</ul>
+</li>
+<li><strong>Cross-asset:</strong> Oil $85.08 -2.2% · 10Y yield 5.058% -1.0bp · Dollar (DXY) 105.06 +0.2% · <mark>Bitcoin $53,326 -9.4% (4.9x usual)</mark></li>
+</ul>
+<p class="item"><span class="label">DRIVER</span><br />
+NSA called for an immediate move to NIST post-quantum cryptography because of AI threats, mega caps back it</p>
+<p class="item"><span class="label">CHARACTER</span></p>
+<ul>
+<li>index still in bounce range</li>
+<li>with December hike already priced in, market attempts going up (priced in)</li>
+<li>as for software: CRM gapped down, SNOW small gap up</li>
+<li>*overnight NSA catalyst backing post-quantum cryptography because of AI threat, lifting cyber security and quantum theme"</li>
+</ul>
+<p class="item"><span class="label">THEMES</span></p>
+<ul>
+<li>ON: HACK (Cybersecurity) ★, XBI (Biotech (EW)) ★, ITA (Aerospace &amp; defense) ★, ITB (Homebuilders) ★ ▼ fading, IYT (Transports) ★, IHI (Medical devices) ★ ▼ fading, WGMI (Bitcoin miners), MEME (Meme stocks), SHLD (Defense tech)</li>
+<li>OFF: SMH (Semiconductors) ↗ bouncing (+3.8 vs SPY, 5D), KWEB (China internet), KRE (Regional banks), FXI (China large caps), IBIT (Bitcoin)</li>
+</ul>
+<p class="item"><span class="label">CATALYSTS</span> · ISM Services PMI (Nov) 10:00 · next: Non Farm Payrolls (Nov) Fri 8:30 · 8 reporters over $20B today (see Earnings)</p>
+<hr class="rule">
+<p class="item"><span class="label">EXPOSURE</span> · <strong>Preservation mode · cash is king</strong></p>
+<p class="item"><span class="label">HUNTING</span> · Fresh EP, DEP</p>
+<p class="item"><span class="label">FOCUS</span> · NTSK, PANW, NET</p>
+<p class="item"><span class="label">CURRENT POSITIONS</span><br />
+ARGX 100%, LLY 50% remaining, NKE 100% remaining, UNH 20% remaining</p>
+<h2 class="section">Today's Focus</h2>
+<h3 class="focus-title">NTSK · Netskope, Inc. Class A — earnings</h3>
+<p><em>news / earnings after the close Wed Dec 2 · focus list for Thu Dec 3</em></p>
+<p><em>Prepackaged software (SIC, Massive) - cybersecurity (SASE / SSE) (Technology) · theme: Cybersecurity (HACK) - the group is rallying on the NSA post-quantum cryptography call · IPO 2025</em></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Market cap</th>
+<th>Float</th>
+<th>Short interest</th>
+<th>Days to cover</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$11.6B</td>
+<td>169.7M</td>
+<td>18.3M (Nov 13, 2026)</td>
+<td>3.83</td>
+</tr>
+</tbody>
+</table></div>
+<p class="item"><span class="label">CATALYST</span> · <a href="https://www.tradingview.com/news/reuters.com,2026:newsml_TUA67VMWX:0-netskope-announces-strong-third-quarter-fiscal-2027-financial-results/" target="_blank" rel="noopener">Netskope Announces Strong Third Quarter Fiscal 2027 Financial Results</a> <em>(earnings · Dec 2, 2026, after the close)</em></p>
+<p class="item"><span class="label">UPCOMING CATALYSTS</span></p>
+<ul>
+<li>~Mar 10, 2027 (unconfirmed, Benzinga) · Q4 FY27 earnings (guide revenue $244-246M, adj. EPS $(0.01))</li>
+</ul>
+<h3 class="focus-title">PANW · Palo Alto Networks, Inc. — sector move (NSA post-quantum crypto call)</h3>
+<p><em>sector news overnight Dec 2-3 · focus list for Thu Dec 3</em></p>
+<p><em>Cybersecurity software / network security (Technology) · theme: Cybersecurity (HACK) - the group is rallying on the NSA post-quantum cryptography call · IPO 2012</em></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Market cap</th>
+<th>Float</th>
+<th>Short interest</th>
+<th>Days to cover</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$332.2B</td>
+<td>815.3M</td>
+<td>20.0M (Nov 13, 2026)</td>
+<td>3.19</td>
+</tr>
+</tbody>
+</table></div>
+<p class="item"><span class="label">CATALYST</span> · <a href="https://www.tradingview.com/news/DJN_DN20261203004364:0-cybersecurity-stocks-rally-on-calls-to-action-over-encryption-crack-wsj/" target="_blank" rel="noopener">Cybersecurity Stocks Rally on Calls to Action Over Encryption Crack — WSJ</a> <em>(sector move (NSA post-quantum crypto call) · Dec 2 evening - Dec 3 pre-market)</em></p>
+<p class="item"><span class="label">UPCOMING CATALYSTS</span></p>
+<ul>
+<li>~Feb 16, 2027 (unconfirmed, Benzinga) · Q2 FY27 earnings (guide Q2 adj. EPS $1.01-1.03, revenue $3.53B+)</li>
+</ul>
+<h3 class="focus-title">NET · Cloudflare, Inc. Class A — sector move (NSA post-quantum crypto call)</h3>
+<p><em>sector news overnight Dec 2-3 · focus list for Thu Dec 3</em></p>
+<p><em>Internet infrastructure / security (edge network, SASE) (Technology) · theme: Cybersecurity (HACK) - the group is rallying on the NSA post-quantum cryptography call · IPO 2019</em></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Market cap</th>
+<th>Float</th>
+<th>Short interest</th>
+<th>Days to cover</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$117.4B</td>
+<td>283.1M</td>
+<td>8.9M (Nov 13, 2026)</td>
+<td>1.72</td>
+</tr>
+</tbody>
+</table></div>
+<p class="item"><span class="label">CATALYST</span> · <a href="https://www.tradingview.com/news/DJN_DN20261203004364:0-cybersecurity-stocks-rally-on-calls-to-action-over-encryption-crack-wsj/" target="_blank" rel="noopener">Cybersecurity Stocks Rally on Calls to Action Over Encryption Crack — WSJ</a> <em>(sector move (NSA post-quantum crypto call) · Dec 2 evening - Dec 3 pre-market)</em></p>
+<p class="item"><span class="label">UPCOMING CATALYSTS</span></p>
+<ul>
+<li>~Feb 9, 2027 (unconfirmed, Benzinga) · Q4 2026 earnings</li>
+</ul>
+<h2 class="section">Economic calendar · high importance (ET)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Day</th>
+<th>Time</th>
+<th>Event</th>
+<th>Actual</th>
+<th>Forecast</th>
+<th>Previous</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Thu Dec 3</td>
+<td>10:00</td>
+<td>ISM Services PMI (Nov)</td>
+<td>–</td>
+<td>54.5</td>
+<td>54.5</td>
+</tr>
+<tr>
+<td>Fri Dec 4</td>
+<td>8:30</td>
+<td>Non Farm Payrolls (Nov)</td>
+<td>–</td>
+<td>90K</td>
+<td>165K</td>
+</tr>
+<tr>
+<td>Fri Dec 4</td>
+<td>8:30</td>
+<td>Unemployment Rate (Nov)</td>
+<td>–</td>
+<td>4.1%</td>
+<td>4.1%</td>
+</tr>
+<tr>
+<td>Fri Dec 4</td>
+<td>10:00</td>
+<td>Michigan Consumer Sentiment Prel (Dec)</td>
+<td>–</td>
+<td>53</td>
+<td>51</td>
+</tr>
+</tbody>
+</table></div>
+<h2 class="section">Earnings today · 31 reporting (market cap ≥ $300M; <mark>highlighted</mark> = over $20B)</h2>
+<ul>
+<li><strong>After the Wed close, reported (10):</strong> <mark>CRM $158B</mark> · <mark>SNOW $105B</mark> · NTSK, FIVE, DSGX, AEO, LYCA, BLBD, AI, PHR</li>
+<li><strong>Before the open, already reported (16):</strong> <mark>RY $261B</mark> · <mark>TD $192B</mark> · <mark>CM $96B</mark> · <mark>KR $40B</mark> · <mark>DG $29B</mark> · HRL, VSXY, SAIC, DOO, PVH, REX, HOV, CSIQ +3 more</li>
+<li><strong>Before the open, not out yet (0):</strong> none</li>
+<li><strong>After the close (15):</strong> <mark>VEEV $44B</mark> · <mark>ULTA $28B</mark> · <mark>IOT $24B</mark> · DOCU, GWRE, COO, S, TTAN, PATH, AGX, IDT +4 more</li>
+<li><strong>Time not set (0):</strong> none</li>
+</ul>
+<p><strong>Reported since the last close, over $20B · headline</strong></p>
+<ul>
+<li><strong>CRM</strong> · —</li>
+<li><strong>SNOW</strong> · —</li>
+<li><strong>RY</strong> · —</li>
+<li><strong>TD</strong> · —</li>
+<li><strong>CM</strong> · —</li>
+<li><strong>KR</strong> · —</li>
+<li><strong>DG</strong> · —</li>
+</ul>
+<p><strong>Rest of the week</strong> (largest first)</p>
+<footer><p class="credit">Inspired by Stockbee (<a href="https://x.com/PradeepBonde" target="_blank" rel="noopener">@PradeepBonde</a>), Sean Sharpe (<a href="https://x.com/BornInvestor" target="_blank" rel="noopener">@BornInvestor</a>), J Law (<a href="https://x.com/JLawStock" target="_blank" rel="noopener">@JLawStock</a>), Jeff Sun (<a href="https://x.com/jfsrev" target="_blank" rel="noopener">@jfsrev</a>) and Clement Ang (<a href="https://x.com/Clement_Ang17" target="_blank" rel="noopener">@Clement_Ang17</a>)</p><p>Data: Massive (daily prices: phase, bounce, themes) · TradingView (pre-market quotes, economic calendar, stock news) · StockAnalysis (earnings calendar, while TradingView earnings data is down) · overnight headlines from the linked sources · Informational only, not investment advice.</p></footer></div>
+</body></html>

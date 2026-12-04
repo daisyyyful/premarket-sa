@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en"><head><meta name="robots" content="noindex, nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Situational Awareness 12/4</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root { --paper:#F5F3EF; --card:#FFFFFF; --ink:#16140F; --soft:#4A463E; --mute:#8C8577; --line:#E3DED5; --accent:#56B0E0; --accent-ink:#2A7FB0; --tint:#E8F5FC;
+  --sans:"DM Sans","Helvetica Neue","Segoe UI",system-ui,sans-serif; --mono:"DM Mono","IBM Plex Mono",ui-monospace,Consolas,monospace; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --paper:#1A1916; --card:#23221E; --ink:#F2EFE9; --soft:#CFC9BE; --mute:#9A9284; --line:#36332D; --accent:#8FD0F5; --accent-ink:#8FD0F5; --tint:#1C3140; color-scheme:dark; } }
+:root[data-theme="dark"] { --paper:#1A1916; --card:#23221E; --ink:#F2EFE9; --soft:#CFC9BE; --mute:#9A9284; --line:#36332D; --accent:#8FD0F5; --accent-ink:#8FD0F5; --tint:#1C3140; color-scheme:dark; }
+html { background: var(--paper); }
+body { background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.65; margin: 0;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 48px 64px; }
+.wrap { max-width: 760px; margin: 0 auto; }
+img.chart { max-width: 100%; height: auto; display: block; margin: 8px 0 14px; border-radius: 6px; }
+.masthead .eyebrow { margin-bottom: 14px; }
+h1 { font-weight: 700; font-size: clamp(2.1rem, 6vw, 3.1rem); line-height: 1.04; letter-spacing: -0.03em; margin: 0; text-wrap: balance; }
+.date { color: var(--mute); font-family: var(--mono); font-size: .82rem; letter-spacing: .08em; margin-top: 10px; }
+.eyebrow { font-family: var(--mono); font-size: .72rem; text-transform: uppercase; letter-spacing: .2em; color: var(--mute); }
+.eyebrow::before { content: "— "; }
+.lead { margin: 36px 0 28px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px 26px; }
+.lead-text { font-size: 1.3rem; font-weight: 600; letter-spacing: -0.01em; line-height: 1.4; margin: 10px 0 8px; }
+.lead-text .dot { color: var(--mute); font-weight: 400; }
+.lead-sub { font-family: var(--mono); font-size: .8rem; color: var(--soft); margin: 0; }
+p { margin: .6em 0; }
+.item { margin: 1.5em 0 .3em; }
+.label { font-family: var(--mono); font-size: .78rem; font-weight: 500; letter-spacing: .1em; color: var(--accent-ink); margin-right: .2em; }
+strong { font-weight: 700; }
+em { font-style: normal; }
+ul { margin: .3em 0 .6em; padding-left: 1.2em; } li { margin: .15em 0; } li::marker { color: var(--mute); }
+li > p { margin: 0; }
+a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+a:hover { border-bottom-color: var(--accent); }
+mark { background: var(--tint); color: var(--ink); font-weight: 600; padding: .05em .35em; border-radius: 4px; }
+hr.rule { border: none; border-top: 1px solid var(--line); margin: 40px 0 8px; }
+h2.section { font-family: var(--mono); font-size: .74rem; font-weight: 400; text-transform: uppercase; letter-spacing: .2em; color: var(--mute); margin: 48px 0 14px; }
+h2.section::before { content: "— "; }
+.tw { overflow-x: auto; margin: .6em 0 1em; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+table { border-collapse: collapse; width: 100%; font-size: .86rem; }
+th, td { text-align: left; vertical-align: top; padding: .55em .9em; border-bottom: 1px solid var(--line); }
+tr:last-child td { border-bottom: none; }
+th { font-family: var(--mono); font-size: .68rem; font-weight: 400; text-transform: uppercase; letter-spacing: .14em; color: var(--mute); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px 22px; margin: 18px 0; }
+.card td:last-child { min-width: 15em; }
+.card .tw { border: none; border-radius: 0; margin: .4em 0 .8em; background: transparent; }
+.card p strong:only-child { font-family: var(--mono); font-size: .74rem; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--soft); }
+.focus-title { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.01em; margin: 28px 0 2px; }
+footer p { margin: .3em 0; } .credit { color: var(--soft); } footer a { color: inherit; }
+footer { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--mute); font-family: var(--mono); font-size: .72rem; letter-spacing: .04em; }
+@media print { body { padding: 0; font-size: 10.5pt; } .wrap { max-width: none; } .lead, .card, .tw, table { break-inside: avoid; } h2.section { break-after: avoid; } a { border: none; } }
+</style></head><body>
+<div class="wrap"><header class="masthead"><div class="eyebrow">Pre-market brief</div><h1>Situational Awareness</h1><div class="date">Friday, December 4, 2026</div></header>
+<section class="lead"><div class="eyebrow">Regime</div><p class="lead-text">QQQ Bear <span class='dot'>·</span> day 20 under the 200 <span class='dot'>·</span> bounce day 8 as of last close, potential day 9 today (past the usual 1–3 days) <span class='dot'>·</span> +10.5% since Nov 20 <span class='dot'>·</span> ends if QQQ closes below ~$608</p><p class="lead-sub">Other indexes: SPY Correction · IWM Bear · DJI Correction</p><p class="lead-sub">Pre-market at 8:45 AM ET (vs the Thu close): QQQ -1.4% · SPY -0.3% · IWM +0.2% · DJI (via DIA) +0.4% · VIX 19.15 at 8:45 AM (Thu close 18.45)</p></section>
+<p class="item"><span class="label">OVERNIGHT</span> · since the Thu close</p>
+<ul>
+<li><strong>November payrolls -6K vs +90K expected</strong> (October revised to +144K); unemployment rate 4.0% vs 4.1% expected · <em><a href="https://www.bls.gov/" target="_blank" rel="noopener">BLS via TradingView economic calendar</a></em></li>
+<li>WSJ: <strong>OpenAI ended November at ~$50B annualized revenue, roughly flat over two months and ~20% below its internal target;</strong> Nvidia, AMD, Micron each down 3%+ premarket · <em><a href="https://finance.yahoo.com/markets/live/stock-market-today-friday-december-4-dow-sp-500-nasdaq-openai-jobs-090432413.html" target="_blank" rel="noopener">Yahoo Finance</a></em></li>
+<li><strong>Arm -7% premarket after Hunterbrook's short report</strong> questioning its SoftBank revenue ties · <em><a href="https://www.tradingview.com/news/reuters.com,2026:newsml_FWN47E1YB:0-hunterbrook-says-short-arm/" target="_blank" rel="noopener">Reuters via TradingView</a></em></li>
+<li>Oil falls: WTI -2.4% to $82.31, Brent -2.5% to $90.60 · <em><a href="https://www.bnnbloomberg.ca/markets/2026/12/04/us-futures-mixed-as-cryptocurrencies-extend-losses-ahead-of-november-jobs-report/" target="_blank" rel="noopener">AP via BNN Bloomberg</a></em></li>
+<li>Bitcoin extends losses to ~$51,100, below $52K (from ~$97K early this year) · <em><a href="https://www.bnnbloomberg.ca/markets/2026/12/04/us-futures-mixed-as-cryptocurrencies-extend-losses-ahead-of-november-jobs-report/" target="_blank" rel="noopener">AP via BNN Bloomberg</a></em></li>
+<li>CME FedWatch prices a <strong>92% chance of a 0.25-pt Fed rate hike</strong> at next week's meeting · <em><a href="https://www.tipranks.com/news/stock-market-today-dec-4-markets-await-jobs-report-openai-revenue-miss-weighs-on-sentiment" target="_blank" rel="noopener">TipRanks</a></em></li>
+<li><strong>Global:</strong> <mark>Japan (Nikkei 225) -2.7%</mark> · <mark>Korea (KOSPI) -5.0%</mark> · <mark>Taiwan (TAIEX) -2.6%</mark> · Hong Kong (Hang Seng) -1.2% · China (Shanghai) -1.2% · Germany (DAX) +0.5% · France (CAC 40) +0.3% · UK (FTSE 100) +0.8% · Europe (STOXX 600) +0.4%<ul>
+<li>Nikkei -2.7%, Shenzhen -2.6%, Hang Seng -1.2% on OpenAI revenue worries, Nvidia regulatory scrutiny and tech valuations · <em><a href="https://www.tipranks.com/news/stock-market-today-dec-4-markets-await-jobs-report-openai-revenue-miss-weighs-on-sentiment" target="_blank" rel="noopener">TipRanks</a></em></li>
+<li>KOSPI -5.0%, Taiwan -2.6% close lower with the <strong>Asian tech selloff</strong> · <em><a href="https://www.tradingview.com/symbols/TVC-KOSPI/" target="_blank" rel="noopener">TradingView quotes</a></em></li>
+</ul>
+</li>
+<li><strong>Cross-asset:</strong> Oil $82.16 -2.8% · 10Y yield 5.038% -5.9bp · Dollar (DXY) 104.75 -0.4% · Bitcoin $52,405 -0.7%</li>
+</ul>
+<p class="item"><span class="label">DRIVER</span></p>
+<ul>
+<li>Tech worry is back, AI names especially, after the report that OpenAI's revenue is ~20% below its internal target. Watch whether they recover or sell off further after the open</li>
+<li>The NFP miss (-6K) can be read two ways: (1) lower odds of a rate hike, or (2) the Fed tightening into slowing growth. Watch closely how the market reacts after the open. QQQ is dragged down by the AI worry, so use IWM to gauge the reaction to the jobs data</li>
+</ul>
+<p class="item"><span class="label">CHARACTER</span></p>
+<ul>
+<li>Indexes still in the bounce range, with a pullback expected (but as long as QQQ holds $634–646 over the next few days, I tend to believe the low is in)</li>
+<li>Asian markets were weak overnight, mainly on tech; this morning, the market is reacting negatively to bad news (NFP, AI revenue concern)</li>
+<li>Cybersecurity names held up well yesterday; watch whether they hold today while AI names are sold</li>
+<li>Earnings: remember the market so far focuses on forward-looking items (guidance)</li>
+</ul>
+<p class="item"><span class="label">THEMES</span></p>
+<ul>
+<li>ON: HACK (Cybersecurity) ★, XBI (Biotech (EW)) ★, SHLD (Defense tech) ★, ITA (Aerospace &amp; defense) ★, IYT (Transports) ★, MEME (Meme stocks), QTUM (Quantum computing)</li>
+<li>OFF: IHI (Medical devices), XRT (Retail (EW)), FXI (China large caps), KRE (Regional banks), IBIT (Bitcoin)</li>
+</ul>
+<p class="item"><span class="label">CATALYSTS</span> · Non Farm Payrolls (Nov) 8:30; Unemployment Rate (Nov) 8:30; Michigan Consumer Sentiment Prel (Dec) 10:00 · 0 reporters over $20B today (see Earnings)</p>
+<hr class="rule">
+<p class="item"><span class="label">EXPOSURE</span> · <strong>Preservation mode · cash is king</strong></p>
+<p class="item"><span class="label">HUNTING</span> · Fresh EP (selected), DEP</p>
+<p class="item"><span class="label">FOCUS</span> · SWBI</p>
+<p class="item"><span class="label">CURRENT POSITIONS</span><br />
+NTSK 100%, PANW 100%, ARGX 50%, LLY 50% remaining, NKE 100% remaining, UNH 20% remaining</p>
+<h2 class="section">Today's Focus</h2>
+<h3 class="focus-title">SWBI · Smith &amp; Wesson Brands, Inc. — earnings</h3>
+<p><em>news / earnings after the close Thu Dec 3 · focus list for Fri Dec 4</em></p>
+<p><em>Firearms (recreational products) (Consumer Durables) · theme: none on my list (firearms; closest ITA Aerospace &amp; defense +1.4% today) · IPO 1998</em></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Market cap</th>
+<th>Float</th>
+<th>Short interest</th>
+<th>Days to cover</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$884M</td>
+<td>44.2M</td>
+<td>1.9M (Nov 13, 2026)</td>
+<td>2.26</td>
+</tr>
+</tbody>
+</table></div>
+<p class="item"><span class="label">CATALYST</span> · <a href="https://www.tradingview.com/news/DJN_DN20261203010134:0-smith-wesson-lifts-fy-sales-outlook-on-higher-orders-savage-arms-deal/" target="_blank" rel="noopener">Smith &amp; Wesson Lifts FY Sales Outlook on Higher Orders, Savage Arms Deal</a> <em>(earnings · Dec 3, 2026, after the close)</em></p>
+<p class="item"><span class="label">UPCOMING CATALYSTS</span></p>
+<ul>
+<li>~Mar 4, 2027 (unconfirmed, Benzinga) · Q3 FY27 earnings (guide: sales at least +45% YoY)</li>
+<li>Jan 4, 2027 · $0.13 dividend (record date Dec 17)</li>
+</ul>
+<h2 class="section">Economic calendar · high importance (ET)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Day</th>
+<th>Time</th>
+<th>Event</th>
+<th>Actual</th>
+<th>Forecast</th>
+<th>Previous</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fri Dec 4</td>
+<td>8:30</td>
+<td>Non Farm Payrolls (Nov)</td>
+<td><strong>-6K</strong></td>
+<td>90K</td>
+<td>144K</td>
+</tr>
+<tr>
+<td>Fri Dec 4</td>
+<td>8:30</td>
+<td>Unemployment Rate (Nov)</td>
+<td><strong>4.0%</strong></td>
+<td>4.1%</td>
+<td>4.1%</td>
+</tr>
+<tr>
+<td>Fri Dec 4</td>
+<td>10:00</td>
+<td>Michigan Consumer Sentiment Prel (Dec)</td>
+<td>–</td>
+<td>53</td>
+<td>51</td>
+</tr>
+</tbody>
+</table></div>
+<h2 class="section">Earnings today · 0 reporting (market cap ≥ $300M; <mark>highlighted</mark> = over $20B)</h2>
+<ul>
+<li><strong>After the Thu close, reported (15):</strong> <mark>VEEV $43B</mark> · <mark>ULTA $27B</mark> · <mark>IOT $24B</mark> · DOCU, GWRE, COO, S, TTAN, PATH, AGX, IDT +4 more</li>
+<li><strong>Before the open, already reported (0):</strong> none</li>
+<li><strong>Before the open, not out yet (0):</strong> none</li>
+<li><strong>After the close (0):</strong> none</li>
+<li><strong>Time not set (0):</strong> none</li>
+</ul>
+<p><strong>Reported since the last close, over $20B · headline</strong></p>
+<ul>
+<li><strong>VEEV</strong> · <a href="https://www.tradingview.com/news/tradingview:5223a38803935:0-key-facts-veeva-beats-q3-estimates-vault-crm-gains-targets-cut/" target="_blank" rel="noopener">Key facts: Veeva Beats Q3 Estimates; Vault CRM Gains, Targets Cut</a></li>
+<li><strong>ULTA</strong> · <a href="https://www.tradingview.com/news/tradingview:8b0c5ab69a6be:0-baird-maintains-ulta-beauty-at-outperform-raises-price-target-to-720-from-700/" target="_blank" rel="noopener">Baird maintains Ulta Beauty at Outperform, raises price target to $720 from $700</a></li>
+<li><strong>IOT</strong> · <a href="https://www.tradingview.com/news/DJN_DN20261204003207:0-samsara-seen-as-gaining-momentum-from-increased-demand-market-talk/" target="_blank" rel="noopener">Samsara Seen as Gaining Momentum from Increased Demand — Market Talk</a></li>
+</ul>
+<p><strong>Rest of the week</strong> (largest first)</p>
+<footer><p class="credit">Inspired by Stockbee (<a href="https://x.com/PradeepBonde" target="_blank" rel="noopener">@PradeepBonde</a>), Sean Sharpe (<a href="https://x.com/BornInvestor" target="_blank" rel="noopener">@BornInvestor</a>), J Law (<a href="https://x.com/JLawStock" target="_blank" rel="noopener">@JLawStock</a>), Jeff Sun (<a href="https://x.com/jfsrev" target="_blank" rel="noopener">@jfsrev</a>) and Clement Ang (<a href="https://x.com/Clement_Ang17" target="_blank" rel="noopener">@Clement_Ang17</a>)</p><p>Data: Massive (daily prices: phase, bounce, themes) · TradingView (pre-market quotes, economic calendar, stock news) · StockAnalysis (earnings calendar, while TradingView earnings data is down) · overnight headlines from the linked sources · Informational only, not investment advice.</p></footer></div>
+</body></html>
