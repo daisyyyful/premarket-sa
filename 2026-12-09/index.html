@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en"><head><meta name="robots" content="noindex, nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Situational Awareness 12/9</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root { --paper:#F5F3EF; --card:#FFFFFF; --ink:#16140F; --soft:#4A463E; --mute:#8C8577; --line:#E3DED5; --accent:#56B0E0; --accent-ink:#2A7FB0; --tint:#E8F5FC;
+  --sans:"DM Sans","Helvetica Neue","Segoe UI",system-ui,sans-serif; --mono:"DM Mono","IBM Plex Mono",ui-monospace,Consolas,monospace; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --paper:#1A1916; --card:#23221E; --ink:#F2EFE9; --soft:#CFC9BE; --mute:#9A9284; --line:#36332D; --accent:#8FD0F5; --accent-ink:#8FD0F5; --tint:#1C3140; color-scheme:dark; } }
+:root[data-theme="dark"] { --paper:#1A1916; --card:#23221E; --ink:#F2EFE9; --soft:#CFC9BE; --mute:#9A9284; --line:#36332D; --accent:#8FD0F5; --accent-ink:#8FD0F5; --tint:#1C3140; color-scheme:dark; }
+html { background: var(--paper); }
+body { background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.65; margin: 0;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 48px 64px; }
+.wrap { max-width: 760px; margin: 0 auto; }
+img.chart { max-width: 100%; height: auto; display: block; margin: 8px 0 14px; border-radius: 6px; }
+.masthead .eyebrow { margin-bottom: 14px; }
+h1 { font-weight: 700; font-size: clamp(2.1rem, 6vw, 3.1rem); line-height: 1.04; letter-spacing: -0.03em; margin: 0; text-wrap: balance; }
+.date { color: var(--mute); font-family: var(--mono); font-size: .82rem; letter-spacing: .08em; margin-top: 10px; }
+.eyebrow { font-family: var(--mono); font-size: .72rem; text-transform: uppercase; letter-spacing: .2em; color: var(--mute); }
+.eyebrow::before { content: "— "; }
+.lead { margin: 36px 0 28px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px 26px; }
+.lead-text { font-size: 1.3rem; font-weight: 600; letter-spacing: -0.01em; line-height: 1.4; margin: 10px 0 8px; }
+.lead-text .dot { color: var(--mute); font-weight: 400; }
+.lead-sub { font-family: var(--mono); font-size: .8rem; color: var(--soft); margin: 0; }
+p { margin: .6em 0; }
+.item { margin: 1.5em 0 .3em; }
+.label { font-family: var(--mono); font-size: .78rem; font-weight: 500; letter-spacing: .1em; color: var(--accent-ink); margin-right: .2em; }
+strong { font-weight: 700; }
+em { font-style: normal; }
+ul { margin: .3em 0 .6em; padding-left: 1.2em; } li { margin: .15em 0; } li::marker { color: var(--mute); }
+li > p { margin: 0; }
+a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+a:hover { border-bottom-color: var(--accent); }
+mark { background: var(--tint); color: var(--ink); font-weight: 600; padding: .05em .35em; border-radius: 4px; }
+hr.rule { border: none; border-top: 1px solid var(--line); margin: 40px 0 8px; }
+h2.section { font-family: var(--mono); font-size: .74rem; font-weight: 400; text-transform: uppercase; letter-spacing: .2em; color: var(--mute); margin: 48px 0 14px; }
+h2.section::before { content: "— "; }
+.tw { overflow-x: auto; margin: .6em 0 1em; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+table { border-collapse: collapse; width: 100%; font-size: .86rem; }
+th, td { text-align: left; vertical-align: top; padding: .55em .9em; border-bottom: 1px solid var(--line); }
+tr:last-child td { border-bottom: none; }
+th { font-family: var(--mono); font-size: .68rem; font-weight: 400; text-transform: uppercase; letter-spacing: .14em; color: var(--mute); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px 22px; margin: 18px 0; }
+.card td:last-child { min-width: 15em; }
+.card .tw { border: none; border-radius: 0; margin: .4em 0 .8em; background: transparent; }
+.card p strong:only-child { font-family: var(--mono); font-size: .74rem; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--soft); }
+.focus-title { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.01em; margin: 28px 0 2px; }
+footer p { margin: .3em 0; } .credit { color: var(--soft); } footer a { color: inherit; }
+footer { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--mute); font-family: var(--mono); font-size: .72rem; letter-spacing: .04em; }
+@media print { body { padding: 0; font-size: 10.5pt; } .wrap { max-width: none; } .lead, .card, .tw, table { break-inside: avoid; } h2.section { break-after: avoid; } a { border: none; } }
+</style></head><body>
+<div class="wrap"><header class="masthead"><div class="eyebrow">Pre-market brief</div><h1>Situational Awareness</h1><div class="date">Wednesday, December 9, 2026</div></header>
+<section class="lead"><div class="eyebrow">Regime</div><p class="lead-text">QQQ Bear <span class='dot'>·</span> day 23 under the 200 <span class='dot'>·</span> bounce day 11 as of last close, potential day 12 today (past the usual 1–3 days) <span class='dot'>·</span> +6.8% since Nov 20 <span class='dot'>·</span> ends if QQQ closes below ~$608</p><p class="lead-sub">Other indexes: SPY Bear · IWM Bear · DJI Bear</p><p class="lead-sub">Pre-market at 9:10 AM ET (vs the Tue close): QQQ -0.4% · SPY -0.2% · IWM -0.0% · DJI (via DIA) -0.3% · VIX 21.98 at 9:10 AM (Tue close 21.84)</p></section>
+<p class="item"><span class="label">OVERNIGHT</span> · since the Tue close</p>
+<ul>
+<li>FOMC rate decision today at 2:00 pm ET (Dec 9); Core CPI (Nov) tomorrow 8:30 am ET · <em><a href="https://www.tradingview.com/economic-calendar/" target="_blank" rel="noopener">TradingView economic calendar</a></em></li>
+<li>Broadcom ($1.49T) and Adobe ($86B) report after today's close · <em><a href="https://stockanalysis.com/stocks/earnings-calendar/" target="_blank" rel="noopener">StockAnalysis earnings calendar</a></em></li>
+<li>Samsung agrees to buy Modexus (MOD) for $267.35/share in cash (announced Dec 8 after the close) · <em><a href="https://www.tradingview.com/news/prnewswire:c721f30384783:0-modexus-solutions-and-samsung-announce-definitive-agreement-for-samsung-to-acquire-modexus-for-267-35-per-share-in-cash/" target="_blank" rel="noopener">PR Newswire via TradingView</a></em></li>
+<li>Bitcoin +5.1% to ~$49,700 vs yesterday (TradingView, ~9:10 am ET); crypto-treasury names PURR, ASST up 7-8% pre-market · <em><a href="https://www.tradingview.com/symbols/BTCUSD/" target="_blank" rel="noopener">TradingView</a></em></li>
+<li><strong>Global:</strong> Japan (Nikkei 225) -1.1% · Korea (KOSPI) -1.3% · Taiwan (TAIEX) -0.9% · Hong Kong (Hang Seng) -0.5% · China (Shanghai) -0.1% · Germany (DAX) +0.6% · France (CAC 40) +0.4% · UK (FTSE 100) +0.3% · Europe (STOXX 600) +0.3%</li>
+<li><strong>Cross-asset:</strong> Oil $82.98 +0.7% · 10Y yield 4.979% -3.3bp · Dollar (DXY) 104.63 -0.1% · Bitcoin $49,683 +5.0%</li>
+</ul>
+<p class="item"><span class="label">DRIVER</span></p>
+<ul>
+<li>Tech worries are back, especially in AI names, after a report that OpenAI's revenue is ~20% below its internal target, and NVDA's delayed 10-Q filing. Key events Dec 9–10: FOMC, AVGO earnings, NVDA's 10-Q filing and CPI.</li>
+</ul>
+<p class="item"><span class="label">CHARACTER</span></p>
+<ul>
+<li>Indexes are still in the bounce range, and a pullback is expected. If QQQ holds $634–646 over the next few days, I lean toward the low being in, but I'm staying open-minded ahead of the key data on 12/9 and 12/10.</li>
+<li>Watching whether cybersecurity, biotech, and selected software and consumer names show RS.</li>
+</ul>
+<p class="item"><span class="label">THEMES</span></p>
+<ul>
+<li>ON: HACK (Cybersecurity) ★, SHLD (Defense tech) ★, XBI (Biotech (EW)) ★, ITA (Aerospace &amp; defense) ★, OZEM (GLP-1 &amp; weight loss) ★, IYT (Transports) ★ ▼ fading, GDX (Gold miners), IGV (Software)</li>
+<li>OFF: WGMI (Bitcoin miners), JETS (Airlines), KRE (Regional banks), SMH (Semiconductors), IBIT (Bitcoin)</li>
+</ul>
+<p class="item"><span class="label">CATALYSTS</span> · Existing Home Sales (Nov) 10:00; FOMC Interest Rate Decision 2:00 · next: Core CPI Thu 8:30 · 2 reporters over $20B today (see Earnings)</p>
+<hr class="rule">
+<p class="item"><span class="label">EXPOSURE</span> · <strong>Preservation mode · cash is king</strong></p>
+<p class="item"><span class="label">HUNTING</span> · Fresh EP</p>
+<p class="item"><span class="label">FOCUS</span> · NAVN</p>
+<p class="item"><span class="label">CURRENT POSITIONS</span><br />
+Remaining: NTSK 100%, PANW 50%, ARGX 50%, LLY 50%, NKE 100%, UNH 20%</p>
+<h2 class="section">Today's Focus</h2>
+<h3 class="focus-title">NAVN · Navan, Inc. Class A — earnings</h3>
+<p><em>news / earnings after the close Tue Dec 8 · focus list for Wed Dec 9</em></p>
+<p><em>Business travel &amp; expense software (AI-powered T&amp;E platform, corporate card payments) (Technology) · theme: Software (IGV) - +3.9% Dec 8, RS rank 4 (26 a month ago), RS trend rising · IPO 2025</em></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Market cap</th>
+<th>Float</th>
+<th>Short interest</th>
+<th>Days to cover</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$7.5B</td>
+<td>126.1M</td>
+<td>9.9M (Nov 13, 2026)</td>
+<td>4.73</td>
+</tr>
+</tbody>
+</table></div>
+<p class="item"><span class="label">CATALYST</span> · <a href="https://www.tradingview.com/news/business_wire:79a88e2203a55:0-navan-announces-strong-third-quarter-fiscal-year-2027-results-and-provides-fiscal-year-2028-outlook/" target="_blank" rel="noopener">Navan Announces Strong Third Quarter Fiscal Year 2027 Results and Provides Fiscal Year 2028 Outlook</a> <em>(earnings · Dec 8, 2026, after the close)</em></p>
+<p class="item"><span class="label">UPCOMING CATALYSTS</span></p>
+<ul>
+<li>~Mar 24, 2027 (unconfirmed, Benzinga) · Q4 FY27 earnings + formal FY28 outlook (guide Q4 revenue $237-239M; consensus adj. EPS $0.02)</li>
+</ul>
+<h2 class="section">Economic calendar · high importance (ET)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Day</th>
+<th>Time</th>
+<th>Event</th>
+<th>Actual</th>
+<th>Forecast</th>
+<th>Previous</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wed Dec 9</td>
+<td>10:00</td>
+<td>Existing Home Sales (Nov)</td>
+<td>–</td>
+<td>3.65M</td>
+<td>3.75M</td>
+</tr>
+<tr>
+<td>Wed Dec 9</td>
+<td>2:00</td>
+<td>FOMC Interest Rate Decision</td>
+<td>–</td>
+<td>4.25%</td>
+<td>None%</td>
+</tr>
+<tr>
+<td>Thu Dec 10</td>
+<td>8:30</td>
+<td>Core CPI MoM (Nov)</td>
+<td>–</td>
+<td>0.2%</td>
+<td>0.3%</td>
+</tr>
+<tr>
+<td>Thu Dec 10</td>
+<td>8:30</td>
+<td>Core CPI YoY (Nov)</td>
+<td>–</td>
+<td>2.9%</td>
+<td>2.6%</td>
+</tr>
+<tr>
+<td>Thu Dec 10</td>
+<td>8:30</td>
+<td>CPI MoM (Nov)</td>
+<td>–</td>
+<td>-0.1%</td>
+<td>0.4%</td>
+</tr>
+<tr>
+<td>Thu Dec 10</td>
+<td>8:30</td>
+<td>CPI YoY (Nov)</td>
+<td>–</td>
+<td>3.7%</td>
+<td>3.7%</td>
+</tr>
+</tbody>
+</table></div>
+<h2 class="section">Earnings today · 12 reporting (market cap ≥ $300M; <mark>highlighted</mark> = over $20B)</h2>
+<ul>
+<li><strong>After the Tue close, reported (10):</strong> <mark>SNPS $80B</mark> · <mark>CASY $27B</mark> · GME, LULU, NAVN, AVAV, BRZE, WOOF, MAMA, BNED</li>
+<li><strong>Before the open, already reported (5):</strong> CHWY, CPB, PLAB, BBTX, CGNT</li>
+<li><strong>Before the open, not out yet (0):</strong> none</li>
+<li><strong>After the close (7):</strong> <mark>AVGO $1,490B</mark> · <mark>ADBE $86B</mark> · MTN, DAKT, FEIM, MEI, OXM</li>
+<li><strong>Time not set (0):</strong> none</li>
+</ul>
+<p><strong>Reported since the last close, over $20B · headline</strong></p>
+<ul>
+<li><strong>SNPS</strong> · <a href="https://www.tradingview.com/news/stocktwits:bf43971f6094b:0-snps-stock-jumps-after-q4-beat-strong-guidance-ceo-says-fy26-marked-emergence-of-a-new-synopsys/" target="_blank" rel="noopener">SNPS Stock Jumps After Q4 Beat, Strong Guidance: CEO Says FY26 Marked ‘Emergence Of A New Synopsys’</a></li>
+<li><strong>CASY</strong> · <a href="https://www.tradingview.com/news/reuters.com,2026:newsml_L1N47J0Y4:0-casey-s-general-stores-q2-eps-rises-on-inside-sales-growth-lifts-fy27-ebitda-outlook/" target="_blank" rel="noopener">Casey's General Stores Q2 EPS rises on inside sales growth; lifts FY27 EBITDA outlook</a></li>
+</ul>
+<p><strong>Rest of the week</strong> (largest first)</p>
+<ul>
+<li>Thu Dec 10 (9): COST, CIEN, BIRK, PL, UEC, RH, MITK, NX +1 more</li>
+<li>Fri Dec 11 (1): JOUT</li>
+</ul>
+<footer><p class="credit">Inspired by Stockbee (<a href="https://x.com/PradeepBonde" target="_blank" rel="noopener">@PradeepBonde</a>), Sean Sharpe (<a href="https://x.com/BornInvestor" target="_blank" rel="noopener">@BornInvestor</a>), J Law (<a href="https://x.com/JLawStock" target="_blank" rel="noopener">@JLawStock</a>), Jeff Sun (<a href="https://x.com/jfsrev" target="_blank" rel="noopener">@jfsrev</a>) and Clement Ang (<a href="https://x.com/Clement_Ang17" target="_blank" rel="noopener">@Clement_Ang17</a>)</p><p>Data: Massive (daily prices: phase, bounce, themes) · TradingView (pre-market quotes, economic calendar, stock news) · StockAnalysis (earnings calendar, while TradingView earnings data is down) · overnight headlines from the linked sources · Informational only, not investment advice.</p></footer></div>
+</body></html>

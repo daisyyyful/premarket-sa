@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en"><head><meta name="robots" content="noindex, nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Situational Awareness 12/8</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root { --paper:#F5F3EF; --card:#FFFFFF; --ink:#16140F; --soft:#4A463E; --mute:#8C8577; --line:#E3DED5; --accent:#56B0E0; --accent-ink:#2A7FB0; --tint:#E8F5FC;
+  --sans:"DM Sans","Helvetica Neue","Segoe UI",system-ui,sans-serif; --mono:"DM Mono","IBM Plex Mono",ui-monospace,Consolas,monospace; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --paper:#1A1916; --card:#23221E; --ink:#F2EFE9; --soft:#CFC9BE; --mute:#9A9284; --line:#36332D; --accent:#8FD0F5; --accent-ink:#8FD0F5; --tint:#1C3140; color-scheme:dark; } }
+:root[data-theme="dark"] { --paper:#1A1916; --card:#23221E; --ink:#F2EFE9; --soft:#CFC9BE; --mute:#9A9284; --line:#36332D; --accent:#8FD0F5; --accent-ink:#8FD0F5; --tint:#1C3140; color-scheme:dark; }
+html { background: var(--paper); }
+body { background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.65; margin: 0;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 48px 64px; }
+.wrap { max-width: 760px; margin: 0 auto; }
+img.chart { max-width: 100%; height: auto; display: block; margin: 8px 0 14px; border-radius: 6px; }
+.masthead .eyebrow { margin-bottom: 14px; }
+h1 { font-weight: 700; font-size: clamp(2.1rem, 6vw, 3.1rem); line-height: 1.04; letter-spacing: -0.03em; margin: 0; text-wrap: balance; }
+.date { color: var(--mute); font-family: var(--mono); font-size: .82rem; letter-spacing: .08em; margin-top: 10px; }
+.eyebrow { font-family: var(--mono); font-size: .72rem; text-transform: uppercase; letter-spacing: .2em; color: var(--mute); }
+.eyebrow::before { content: "— "; }
+.lead { margin: 36px 0 28px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px 26px; }
+.lead-text { font-size: 1.3rem; font-weight: 600; letter-spacing: -0.01em; line-height: 1.4; margin: 10px 0 8px; }
+.lead-text .dot { color: var(--mute); font-weight: 400; }
+.lead-sub { font-family: var(--mono); font-size: .8rem; color: var(--soft); margin: 0; }
+p { margin: .6em 0; }
+.item { margin: 1.5em 0 .3em; }
+.label { font-family: var(--mono); font-size: .78rem; font-weight: 500; letter-spacing: .1em; color: var(--accent-ink); margin-right: .2em; }
+strong { font-weight: 700; }
+em { font-style: normal; }
+ul { margin: .3em 0 .6em; padding-left: 1.2em; } li { margin: .15em 0; } li::marker { color: var(--mute); }
+li > p { margin: 0; }
+a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+a:hover { border-bottom-color: var(--accent); }
+mark { background: var(--tint); color: var(--ink); font-weight: 600; padding: .05em .35em; border-radius: 4px; }
+hr.rule { border: none; border-top: 1px solid var(--line); margin: 40px 0 8px; }
+h2.section { font-family: var(--mono); font-size: .74rem; font-weight: 400; text-transform: uppercase; letter-spacing: .2em; color: var(--mute); margin: 48px 0 14px; }
+h2.section::before { content: "— "; }
+.tw { overflow-x: auto; margin: .6em 0 1em; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+table { border-collapse: collapse; width: 100%; font-size: .86rem; }
+th, td { text-align: left; vertical-align: top; padding: .55em .9em; border-bottom: 1px solid var(--line); }
+tr:last-child td { border-bottom: none; }
+th { font-family: var(--mono); font-size: .68rem; font-weight: 400; text-transform: uppercase; letter-spacing: .14em; color: var(--mute); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px 22px; margin: 18px 0; }
+.card td:last-child { min-width: 15em; }
+.card .tw { border: none; border-radius: 0; margin: .4em 0 .8em; background: transparent; }
+.card p strong:only-child { font-family: var(--mono); font-size: .74rem; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--soft); }
+.focus-title { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.01em; margin: 28px 0 2px; }
+footer p { margin: .3em 0; } .credit { color: var(--soft); } footer a { color: inherit; }
+footer { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--mute); font-family: var(--mono); font-size: .72rem; letter-spacing: .04em; }
+@media print { body { padding: 0; font-size: 10.5pt; } .wrap { max-width: none; } .lead, .card, .tw, table { break-inside: avoid; } h2.section { break-after: avoid; } a { border: none; } }
+</style></head><body>
+<div class="wrap"><header class="masthead"><div class="eyebrow">Pre-market brief</div><h1>Situational Awareness</h1><div class="date">Tuesday, December 8, 2026</div></header>
+<section class="lead"><div class="eyebrow">Regime</div><p class="lead-text">QQQ Bear <span class='dot'>·</span> day 22 under the 200 <span class='dot'>·</span> bounce day 10 as of last close, potential day 11 today (past the usual 1–3 days) <span class='dot'>·</span> +5.9% since Nov 20 <span class='dot'>·</span> ends if QQQ closes below ~$608</p><p class="lead-sub">Other indexes: SPY Bear · IWM Bear · DJI Bear</p><p class="lead-sub">Pre-market at 8:45 AM ET (vs the Mon close): QQQ +0.5% · SPY +0.3% · IWM +0.1% · DJI (via DIA) +0.1% · VIX 22.48 at 8:45 AM (Mon close 23.25)</p></section>
+<p class="item"><span class="label">OVERNIGHT</span> · since the Mon close</p>
+<ul>
+<li>Iran's foreign minister says <strong>Tehran would reopen the Strait of Hormuz if the U.S. meets earlier-agreed steps and resumes talks</strong>; Treasury Sec. Bessent says Iran will lose all oil income by end of December · <em><a href="https://pro.benzinga.com/" target="_blank" rel="noopener">Benzinga Pro</a></em></li>
+<li>NFIB <strong>small-business optimism fell 2.6 points to 95.2 in November</strong> (est. 98.4), lowest since October 2024 · <em><a href="https://pro.benzinga.com/" target="_blank" rel="noopener">Benzinga Pro</a></em></li>
+<li>FOMC meeting starts today, <strong>decision Wed Dec 9 (2:00 pm ET)</strong>; <strong>CME FedWatch prices a 100% chance of a rate hike;</strong> 10-yr yield ~5.0% · <em><a href="https://www.tradingview.com/economic-calendar/" target="_blank" rel="noopener">Benzinga Pro / TradingView economic calendar</a></em></li>
+<li>BKV withdraws its $475M stock offering after a -36% day on its $2B Eagle Ford deal with SM Energy; the deal is not contingent on the offering · <em><a href="https://www.tradingview.com/news/tradingview:ad575a8446918:0-bkv-withdraws-proposed-475-million-common-stock-offering/" target="_blank" rel="noopener">TradingView</a></em></li>
+<li>Cogent Biosciences (COGT) -31% pre-market: FDA will require a REMS for bezuclastinib and the PDUFA date is expected to be extended · <em><a href="https://www.tradingview.com/news/seekingalpha:1c24329b6094b:0-cogent-drops-30-after-hours-on-likely-bezuclastinib-pdufa-delay/" target="_blank" rel="noopener">Seeking Alpha via TradingView</a></em></li>
+<li><strong>Global:</strong> Japan (Nikkei 225) +0.7% · <mark>Korea (KOSPI) +2.0%</mark> · Taiwan (TAIEX) +0.2% · Hong Kong (Hang Seng) +0.9% · China (Shanghai) +1.1% · Germany (DAX) +0.1% · France (CAC 40) +0.1% · UK (FTSE 100) -0.2% · Europe (STOXX 600) +0.1%<ul>
+<li>KOSPI +2.0% to 5,328.41 after opening -2.1%: corporate buying (SK hynix buybacks) and rotation into non-chip stocks; LG Energy Solution +7.95%, Hyundai Steel +12.3% on US export news · <em><a href="https://www.koreatimes.co.kr/economy/20261208/kospi-rebounds-to-close-2-higher-on-institutional-corporate-buying" target="_blank" rel="noopener">Korea Times / MoneyToday</a></em></li>
+</ul>
+</li>
+<li><strong>Cross-asset:</strong> Oil $82.44 +1.5% · 10Y yield 5.000% +1.7bp · Dollar (DXY) 104.85 +0.2% · Bitcoin $47,428 +0.1%</li>
+</ul>
+<p class="item"><span class="label">DRIVER</span></p>
+<ul>
+<li>Tech worry is back, especially in AI names, after the report that OpenAI's revenue is ~20% below its internal target and NVDA's delayed 10-Q filing. Key events to watch Dec 9–10: FOMC, AVGO earnings, NVDA's 10-Q filing and CPI</li>
+</ul>
+<p class="item"><span class="label">CHARACTER</span></p>
+<ul>
+<li>Indexes are still in the bounce range, with a pullback expected. As long as QQQ holds $634–646 over the next few days, I lean toward the low being in, but I need to stay open-minded with the key data on 12/9 and 12/10</li>
+<li>Keep watching whether cybersecurity, biotech, selected software and selected consumer names show RS</li>
+<li>Earnings: through this morning, the only big reports were AZO and SUNB. <strong>The heavy ones come later this week: SNPS tonight, AVGO and ADBE Wed, COST and CIEN Thu.</strong><ul>
+<li>SUNB (equipment rental) is a beat and raise: revenue +12.8%, adj. EPS +16%, FY27 sales guide raised above consensus.</li>
+<li>Growth drivers: (1) Specialty rentals (power, climate control, flooring/ground protection, trench safety), +25.7% vs General Tool +8.6%; (2) end markets: mega projects (diverse: data centers only 13%, chip plants 3% as of the Sept call), energy, live events (e.g. World Cup); (3) market share gains with big accounts, better pricing, some acquisitions.</li>
+<li>Local US commercial construction is stable, not growing.</li>
+</ul>
+</li>
+</ul>
+<p class="item"><span class="label">THEMES</span></p>
+<ul>
+<li>ON: HACK (Cybersecurity) ★, XBI (Biotech (EW)) ★, SHLD (Defense tech) ★, ITA (Aerospace &amp; defense) ★, OZEM (GLP-1 &amp; weight loss) ★, IYT (Transports) ★, GDX (Gold miners), QTUM (Quantum computing)</li>
+<li>FADING: MEME (Meme stocks)  <em>(top-5 RS rank but RS ▼)</em></li>
+<li>OFF: IEO (Oil &amp; gas E&amp;P), FXI (China large caps), XRT (Retail (EW)), KRE (Regional banks), IBIT (Bitcoin)</li>
+</ul>
+<p class="item"><span class="label">CATALYSTS</span> · no major US data today · next: Existing Home Sales (Nov) Wed 10:00 · 4 reporters over $20B today (see Earnings)</p>
+<hr class="rule">
+<p class="item"><span class="label">EXPOSURE</span> · <strong>Preservation mode · cash is king</strong></p>
+<p class="item"><span class="label">HUNTING</span> · SOH</p>
+<p class="item"><span class="label">FOCUS</span> · SOH / research / study</p>
+<p class="item"><span class="label">CURRENT POSITIONS</span><br />
+NTSK 100%, PANW 100%, ARGX 50%, LLY 50% remaining, NKE 100% remaining, UNH 20% remaining</p>
+<h2 class="section">Economic calendar · high importance (ET)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Day</th>
+<th>Time</th>
+<th>Event</th>
+<th>Actual</th>
+<th>Forecast</th>
+<th>Previous</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wed Dec 9</td>
+<td>10:00</td>
+<td>Existing Home Sales (Nov)</td>
+<td>–</td>
+<td>3.65M</td>
+<td>3.75M</td>
+</tr>
+<tr>
+<td>Wed Dec 9</td>
+<td>2:00</td>
+<td>FOMC Interest Rate Decision</td>
+<td>–</td>
+<td>4.25%</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Thu Dec 10</td>
+<td>8:30</td>
+<td>Core CPI MoM (Nov)</td>
+<td>–</td>
+<td>0.2%</td>
+<td>0.3%</td>
+</tr>
+<tr>
+<td>Thu Dec 10</td>
+<td>8:30</td>
+<td>Core CPI YoY (Nov)</td>
+<td>–</td>
+<td>2.9%</td>
+<td>2.6%</td>
+</tr>
+<tr>
+<td>Thu Dec 10</td>
+<td>8:30</td>
+<td>CPI MoM (Nov)</td>
+<td>–</td>
+<td>-0.1%</td>
+<td>0.4%</td>
+</tr>
+<tr>
+<td>Thu Dec 10</td>
+<td>8:30</td>
+<td>CPI YoY (Nov)</td>
+<td>–</td>
+<td>3.7%</td>
+<td>3.7%</td>
+</tr>
+</tbody>
+</table></div>
+<h2 class="section">Earnings today · 25 reporting (market cap ≥ $300M; <mark>highlighted</mark> = over $20B)</h2>
+<ul>
+<li><strong>After the Mon close, reported (3):</strong> TOL, ODC, SGU</li>
+<li><strong>Before the open, already reported (16):</strong> <mark>AZO $52B</mark> · <mark>SUNB $33B</mark> · SAIL, GME, CNM, OLLI, KFY, ASO, THO, BRC +6 more</li>
+<li><strong>Before the open, not out yet (0):</strong> none</li>
+<li><strong>After the close (9):</strong> <mark>SNPS $77B</mark> · <mark>CASY $27B</mark> · LULU, NAVN, BRZE, AVAV, WOOF, MAMA, BNED</li>
+<li><strong>Time not set (0):</strong> none</li>
+</ul>
+<p><strong>Reported since the last close, over $20B · headline</strong></p>
+<ul>
+<li><strong>AZO</strong> · <a href="https://www.tradingview.com/news/reuters.com,2026:newsml_L1N47J0DP:0-autozone-q1-profit-beats-estimates-as-same-store-sales-rise-margins-expand/" target="_blank" rel="noopener">AutoZone Q1 profit beats estimates as same-store sales rise, margins expand</a></li>
+<li><strong>SUNB</strong> · <a href="https://www.tradingview.com/news/tradingview:2dfe45fdfc9dc:0-sunbelt-rentals-posts-record-q2-results-raises-fiscal-2027-guidance/" target="_blank" rel="noopener">Sunbelt Rentals Posts Record Q2 Results, Raises Fiscal 2027 Guidance</a></li>
+</ul>
+<p><strong>Rest of the week</strong> (largest first)</p>
+<ul>
+<li>Wed Dec 9 (11): AVGO, ADBE, CHWY, CPB, MTN, PLAB, DAKT, FEIM +3 more</li>
+<li>Thu Dec 10 (8): COST, CIEN, BIRK, PL, UEC, RH, MITK, NX</li>
+<li>Fri Dec 11 (1): JOUT</li>
+</ul>
+<footer><p class="credit">Inspired by Stockbee (<a href="https://x.com/PradeepBonde" target="_blank" rel="noopener">@PradeepBonde</a>), Sean Sharpe (<a href="https://x.com/BornInvestor" target="_blank" rel="noopener">@BornInvestor</a>), J Law (<a href="https://x.com/JLawStock" target="_blank" rel="noopener">@JLawStock</a>), Jeff Sun (<a href="https://x.com/jfsrev" target="_blank" rel="noopener">@jfsrev</a>) and Clement Ang (<a href="https://x.com/Clement_Ang17" target="_blank" rel="noopener">@Clement_Ang17</a>)</p><p>Data: Massive (daily prices: phase, bounce, themes) · TradingView (pre-market quotes, economic calendar, stock news) · StockAnalysis (earnings calendar, while TradingView earnings data is down) · overnight headlines from the linked sources · Informational only, not investment advice.</p></footer></div>
+</body></html>
