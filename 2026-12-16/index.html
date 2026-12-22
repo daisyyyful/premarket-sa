@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en"><head><meta name="robots" content="noindex, nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Situational Awareness 12/16</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root { --paper:#F5F3EF; --card:#FFFFFF; --ink:#16140F; --soft:#4A463E; --mute:#8C8577; --line:#E3DED5; --accent:#56B0E0; --accent-ink:#2A7FB0; --tint:#E8F5FC;
+  --sans:"DM Sans","Helvetica Neue","Segoe UI",system-ui,sans-serif; --mono:"DM Mono","IBM Plex Mono",ui-monospace,Consolas,monospace; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --paper:#1A1916; --card:#23221E; --ink:#F2EFE9; --soft:#CFC9BE; --mute:#9A9284; --line:#36332D; --accent:#8FD0F5; --accent-ink:#8FD0F5; --tint:#1C3140; color-scheme:dark; } }
+:root[data-theme="dark"] { --paper:#1A1916; --card:#23221E; --ink:#F2EFE9; --soft:#CFC9BE; --mute:#9A9284; --line:#36332D; --accent:#8FD0F5; --accent-ink:#8FD0F5; --tint:#1C3140; color-scheme:dark; }
+html { background: var(--paper); }
+body { background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.65; margin: 0;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 48px 64px; }
+.wrap { max-width: 760px; margin: 0 auto; }
+img.chart { max-width: 100%; height: auto; display: block; margin: 8px 0 14px; border-radius: 6px; }
+.masthead .eyebrow { margin-bottom: 14px; }
+h1 { font-weight: 700; font-size: clamp(2.1rem, 6vw, 3.1rem); line-height: 1.04; letter-spacing: -0.03em; margin: 0; text-wrap: balance; }
+.date { color: var(--mute); font-family: var(--mono); font-size: .82rem; letter-spacing: .08em; margin-top: 10px; }
+.eyebrow { font-family: var(--mono); font-size: .72rem; text-transform: uppercase; letter-spacing: .2em; color: var(--mute); }
+.eyebrow::before { content: "— "; }
+.lead { margin: 36px 0 28px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px 26px; }
+.lead-text { font-size: 1.3rem; font-weight: 600; letter-spacing: -0.01em; line-height: 1.4; margin: 10px 0 8px; }
+.lead-text .dot { color: var(--mute); font-weight: 400; }
+.lead-sub { font-family: var(--mono); font-size: .8rem; color: var(--soft); margin: 0; }
+p { margin: .6em 0; }
+.item { margin: 1.5em 0 .3em; }
+.label { font-family: var(--mono); font-size: .78rem; font-weight: 500; letter-spacing: .1em; color: var(--accent-ink); margin-right: .2em; }
+strong { font-weight: 700; }
+em { font-style: normal; }
+ul { margin: .3em 0 .6em; padding-left: 1.2em; } li { margin: .15em 0; } li::marker { color: var(--mute); }
+li > p { margin: 0; }
+a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+a:hover { border-bottom-color: var(--accent); }
+mark { background: var(--tint); color: var(--ink); font-weight: 600; padding: .05em .35em; border-radius: 4px; }
+hr.rule { border: none; border-top: 1px solid var(--line); margin: 40px 0 8px; }
+h2.section { font-family: var(--mono); font-size: .74rem; font-weight: 400; text-transform: uppercase; letter-spacing: .2em; color: var(--mute); margin: 48px 0 14px; }
+h2.section::before { content: "— "; }
+.tw { overflow-x: auto; margin: .6em 0 1em; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+table { border-collapse: collapse; width: 100%; font-size: .86rem; }
+th, td { text-align: left; vertical-align: top; padding: .55em .9em; border-bottom: 1px solid var(--line); }
+tr:last-child td { border-bottom: none; }
+th { font-family: var(--mono); font-size: .68rem; font-weight: 400; text-transform: uppercase; letter-spacing: .14em; color: var(--mute); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px 22px; margin: 18px 0; }
+.card td:last-child { min-width: 15em; }
+.card .tw { border: none; border-radius: 0; margin: .4em 0 .8em; background: transparent; }
+.card p strong:only-child { font-family: var(--mono); font-size: .74rem; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--soft); }
+.focus-title { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.01em; margin: 28px 0 2px; }
+footer p { margin: .3em 0; } .credit { color: var(--soft); } footer a { color: inherit; }
+footer { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--mute); font-family: var(--mono); font-size: .72rem; letter-spacing: .04em; }
+@media print { body { padding: 0; font-size: 10.5pt; } .wrap { max-width: none; } .lead, .card, .tw, table { break-inside: avoid; } h2.section { break-after: avoid; } a { border: none; } }
+</style></head><body>
+<div class="wrap"><header class="masthead"><div class="eyebrow">Pre-market brief</div><h1>Situational Awareness</h1><div class="date">Wednesday, December 16, 2026</div></header>
+<section class="lead"><div class="eyebrow">Regime</div><p class="lead-text">QQQ Bear <span class='dot'>·</span> day 28 under the 200</p><p class="lead-sub">Other indexes: SPY Bear · IWM Bear · DJI Bear</p><p class="lead-sub">Pre-market at 9:25 AM ET (vs the Tue close): QQQ +1.5% · SPY +0.6% · IWM +0.4% · DJI (via DIA) -0.1% · VIX 24.52 at 9:25 AM (Tue close 25.39)</p></section>
+<p class="item"><span class="label">OVERNIGHT</span> · since the Tue close</p>
+<ul>
+<li>China's readout of a <strong>Trump-Xi meeting says the US is willing to export more chips to China;</strong> chip stocks lead the pre-market rebound (AMD, MU, STM, ARM up ~7-9%) · <em><a href="https://aistockwire.com/blog/trump-xi-chip-cooperation-china-exports-amd-stm-chip-stocks-december-2026" target="_blank" rel="noopener">Xinhua via Benzinga / AI Stock Wire</a></em></li>
+<li>Futures rebound after Tuesday's sell-off (S&amp;P 500 -1.30%, Dow -786 pts) pushed the Dow and Nasdaq below their 2025 year-end levels · <em><a href="https://www.tipranks.com/news/stock-market-today-dec-16-futures-rise-as-chip-stocks-rally-ahead-of-retail-sales" target="_blank" rel="noopener">TipRanks</a></em></li>
+<li><strong>Micron (reports Thu Dec 17 after the close) said it has resumed its $35.16B share buyback;</strong> memory names lead the chip rally · <em><a href="https://www.tipranks.com/news/chip-stocks-sandisk-micron-nvidia-and-amd-are-rising-in-pre-market-on-december-16-heres-why" target="_blank" rel="noopener">TipRanks</a></em></li>
+<li>November retail sales flat (0.0% m/m) vs 0.0% forecast, after +0.3% in October · <em><a href="https://www.tradingview.com/economic-calendar/" target="_blank" rel="noopener">TradingView economic calendar</a></em></li>
+<li><strong>Global:</strong> Japan (Nikkei 225) -0.3% · Korea (KOSPI) +0.6% · <mark>Taiwan (TAIEX) +2.1%</mark> · Hong Kong (Hang Seng) -0.8% · China (Shanghai) -0.1% · Germany (DAX) -0.7% · France (CAC 40) -1.0% · UK (FTSE 100) -0.7% · Europe (STOXX 600) -0.6%<ul>
+<li>Taiwan +2.1% as Asian chip stocks rebounded, while Europe traded lower (STOXX 600 -0.6%) · <em><a href="https://www.tipranks.com/news/chip-stocks-sandisk-micron-nvidia-and-amd-are-rising-in-pre-market-on-december-16-heres-why" target="_blank" rel="noopener">TipRanks</a></em></li>
+</ul>
+</li>
+<li><strong>Cross-asset:</strong> Oil $77.99 +2.5% · 10Y yield 4.873% +3.4bp · Dollar (DXY) 106.33 +0.5% · Bitcoin $43,532 -1.7%</li>
+</ul>
+<p class="item"><span class="label">DRIVER</span></p>
+<ul>
+<li>The AI narrative still drives the market; broader concern about the economy is starting to creep in.</li>
+</ul>
+<p class="item"><span class="label">CHARACTER</span></p>
+<ul>
+<li>Indexes are still in the bounce range.</li>
+<li>ORCL: raised guidance and ~$42B of deals with hyperscalers; holding up well so far. AVGO also held up.</li>
+</ul>
+<p class="item"><span class="label">THEMES</span></p>
+<ul>
+<li>ON: SHLD (Defense tech) ★, OZEM (GLP-1 &amp; weight loss) ★, ITA (Aerospace &amp; defense) ★, JETS (Airlines) ★, HACK (Cybersecurity), KWEB (China internet)</li>
+<li>OFF: KRE (Regional banks), OIH (Oil services), MEME (Meme stocks), WGMI (Bitcoin miners), IBIT (Bitcoin)</li>
+</ul>
+<p class="item"><span class="label">CATALYSTS</span> · Retail Sales MoM 8:30 · next: Housing Starts Thu 8:30 · 2 reporters over $20B today (see Earnings)</p>
+<hr class="rule">
+<p class="item"><span class="label">EXPOSURE</span> · <strong>Preservation mode · cash is king</strong></p>
+<p class="item"><span class="label">HUNTING</span> · Fresh EP, DEP</p>
+<p class="item"><span class="label">FOCUS</span> · ALKS (Fresh EP), NTSK (DEP), S (DEP)</p>
+<p class="item"><span class="label">CURRENT POSITIONS</span><br />
+Remaining: LLY 50%, NKE 100%, UNH 20%<br />
+Exited: ARGX remaining 50% stopped out</p>
+<h2 class="section">Today's Focus</h2>
+<h3 class="focus-title">ALKS · Alkermes plc — trial data</h3>
+<ul>
+<li>· theme: Biotech (XBI) / Pharma - not matched against the evening ETF table this run · IPO 1991*</li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Market cap</th>
+<th>Float</th>
+<th>Short interest</th>
+<th>Days to cover</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$10.6B</td>
+<td>—</td>
+<td>18.2M (Nov 30, 2026)</td>
+<td>12.21</td>
+</tr>
+</tbody>
+</table></div>
+<p class="item"><span class="label">CATALYST</span> · <a href="https://www.sec.gov/Archives/edgar/data/1520262/000119312526498464/alks-20261216.htm" target="_blank" rel="noopener">Alkermes Announces Positive Topline Results From Vibrance-3 Phase 2 Study of Alixorexton in Patients With Idiopathic Hypersomnia</a> <em>(trial data · Wed Dec 16, 2026, 7:00 AM ET (before the open))</em></p>
+<p class="item"><span class="label">UPCOMING CATALYSTS</span></p>
+<ul>
+<li>~Feb 24, 2027 (Benzinga, unconfirmed) · Q4 2026 earnings (est. EPS -$0.06)</li>
+<li>future scientific meeting (company) · detailed Vibrance-3 results</li>
+<li>2027 (company) · Phase 3 start in IH</li>
+<li>not checked · Phase 3 Brilliance readouts in NT1 / NT2</li>
+</ul>
+<h3 class="focus-title">NTSK · Netskope, Inc. Class A — earnings</h3>
+<p><em>DEP watch · card from Thu Dec 3 - market cap and short interest as of that card</em></p>
+<p><em>news / earnings after the close Wed Dec 2 · focus list for Thu Dec 3</em></p>
+<p><em>Prepackaged software (SIC, Massive) - cybersecurity (SASE / SSE) (Technology) · theme: Cybersecurity (HACK) - the group is rallying on the NSA post-quantum cryptography call · IPO 2025</em></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Market cap</th>
+<th>Float</th>
+<th>Short interest</th>
+<th>Days to cover</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$11.6B</td>
+<td>169.7M</td>
+<td>18.3M (Nov 13, 2026)</td>
+<td>3.83</td>
+</tr>
+</tbody>
+</table></div>
+<p class="item"><span class="label">CATALYST</span> · <a href="https://www.tradingview.com/news/reuters.com,2026:newsml_TUA67VMWX:0-netskope-announces-strong-third-quarter-fiscal-2027-financial-results/" target="_blank" rel="noopener">Netskope Announces Strong Third Quarter Fiscal 2027 Financial Results</a> <em>(earnings · Dec 2, 2026, after the close)</em></p>
+<p class="item"><span class="label">UPCOMING CATALYSTS</span></p>
+<ul>
+<li>~Mar 10, 2027 (unconfirmed, Benzinga) · Q4 FY27 earnings (guide revenue $244-246M, adj. EPS $(0.01))</li>
+</ul>
+<h3 class="focus-title">S · SentinelOne, Inc. Class A — earnings</h3>
+<p><em>DEP watch · card from Fri Dec 4 - market cap and short interest as of that card</em></p>
+<p><em>news / earnings after the close Thu Dec 3 · focus list for Fri Dec 4</em></p>
+<p><em>Prepackaged software - cybersecurity (endpoint / XDR, AI security) (Technology) · theme: Cybersecurity (HACK) - +9.8% Dec 3 on the NSA quantum-encryption warning; RS at a 3-month high · IPO 2021</em></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Market cap</th>
+<th>Float</th>
+<th>Short interest</th>
+<th>Days to cover</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$9.3B</td>
+<td>337.1M</td>
+<td>28.5M (Nov 13, 2026)</td>
+<td>2.78</td>
+</tr>
+</tbody>
+</table></div>
+<p class="item"><span class="label">CATALYST</span> · <a href="https://www.financialcontent.com/article/bizwire-2026-12-3-sentinelone-announces-third-quarter-fiscal-year-2027-financial-results" target="_blank" rel="noopener">SentinelOne Announces Third Quarter Fiscal Year 2027 Financial Results</a> <em>(earnings · Dec 3, 2026, after the close)</em></p>
+<p class="item"><span class="label">UPCOMING CATALYSTS</span></p>
+<ul>
+<li>~Mar 11, 2027 (unconfirmed, Benzinga) · Q4 FY27 earnings (guide revenue $326M, adj. EPS $0.11)</li>
+</ul>
+<h2 class="section">Economic calendar · high importance (ET)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Day</th>
+<th>Time</th>
+<th>Event</th>
+<th>Actual</th>
+<th>Forecast</th>
+<th>Previous</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wed Dec 16</td>
+<td>8:30</td>
+<td>Retail Sales MoM</td>
+<td><strong>0.0%</strong></td>
+<td>0.0%</td>
+<td>0.3%</td>
+</tr>
+<tr>
+<td>Thu Dec 17</td>
+<td>8:30</td>
+<td>Housing Starts</td>
+<td>–</td>
+<td>1.254M</td>
+<td>1.309M</td>
+</tr>
+<tr>
+<td>Thu Dec 17</td>
+<td>8:30</td>
+<td>Building Permits Prel</td>
+<td>–</td>
+<td>1.31M</td>
+<td>1.295M</td>
+</tr>
+</tbody>
+</table></div>
+<h2 class="section">Earnings today · 6 reporting (market cap ≥ $300M; <mark>highlighted</mark> = over $20B)</h2>
+<ul>
+<li><strong>After the Tue close, reported (4):</strong> <mark>HEI $50B</mark> · NDSN, WOR, VALU</li>
+<li><strong>Before the open, already reported (4):</strong> <mark>PGR $128B</mark> · <mark>JBL $24B</mark> · TTC, ABM</li>
+<li><strong>Before the open, not out yet (0):</strong> none</li>
+<li><strong>After the close (2):</strong> LEN, MLKN</li>
+<li><strong>Time not set (0):</strong> none</li>
+</ul>
+<p><strong>Reported since the last close, over $20B · headline</strong></p>
+<ul>
+<li><strong>HEI</strong> · —</li>
+<li><strong>PGR</strong> · —</li>
+<li><strong>JBL</strong> · <a href="https://www.tradingview.com/news/DJN_DN20261216003437:0-jabil-lifts-outlook-as-1q-sales-profit-jump/" target="_blank" rel="noopener">Jabil Lifts Outlook as 1Q Sales, Profit Jump</a></li>
+</ul>
+<p><strong>Rest of the week</strong> (largest first)</p>
+<ul>
+<li>Thu Dec 17 (13): MU, ACN, CTAS, NKE, GIS, FDS, KMX, BB +5 more</li>
+<li>Fri Dec 18 (3): CCL, DRI, WGO</li>
+</ul>
+<footer><p class="credit">Inspired by Stockbee (<a href="https://x.com/PradeepBonde" target="_blank" rel="noopener">@PradeepBonde</a>), Sean Sharpe (<a href="https://x.com/BornInvestor" target="_blank" rel="noopener">@BornInvestor</a>), J Law (<a href="https://x.com/JLawStock" target="_blank" rel="noopener">@JLawStock</a>), Jeff Sun (<a href="https://x.com/jfsrev" target="_blank" rel="noopener">@jfsrev</a>) and Clement Ang (<a href="https://x.com/Clement_Ang17" target="_blank" rel="noopener">@Clement_Ang17</a>)</p><p>Data: Massive (daily prices: phase, bounce, themes) · TradingView (pre-market quotes, economic calendar, stock news) · StockAnalysis (earnings calendar, while TradingView earnings data is down) · overnight headlines from the linked sources · Informational only, not investment advice.</p></footer></div>
+</body></html>

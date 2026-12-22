@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en"><head><meta name="robots" content="noindex, nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Situational Awareness 12/22</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root { --paper:#F5F3EF; --card:#FFFFFF; --ink:#16140F; --soft:#4A463E; --mute:#8C8577; --line:#E3DED5; --accent:#56B0E0; --accent-ink:#2A7FB0; --tint:#E8F5FC;
+  --sans:"DM Sans","Helvetica Neue","Segoe UI",system-ui,sans-serif; --mono:"DM Mono","IBM Plex Mono",ui-monospace,Consolas,monospace; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --paper:#1A1916; --card:#23221E; --ink:#F2EFE9; --soft:#CFC9BE; --mute:#9A9284; --line:#36332D; --accent:#8FD0F5; --accent-ink:#8FD0F5; --tint:#1C3140; color-scheme:dark; } }
+:root[data-theme="dark"] { --paper:#1A1916; --card:#23221E; --ink:#F2EFE9; --soft:#CFC9BE; --mute:#9A9284; --line:#36332D; --accent:#8FD0F5; --accent-ink:#8FD0F5; --tint:#1C3140; color-scheme:dark; }
+html { background: var(--paper); }
+body { background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.65; margin: 0;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 48px 64px; }
+.wrap { max-width: 760px; margin: 0 auto; }
+img.chart { max-width: 100%; height: auto; display: block; margin: 8px 0 14px; border-radius: 6px; }
+.masthead .eyebrow { margin-bottom: 14px; }
+h1 { font-weight: 700; font-size: clamp(2.1rem, 6vw, 3.1rem); line-height: 1.04; letter-spacing: -0.03em; margin: 0; text-wrap: balance; }
+.date { color: var(--mute); font-family: var(--mono); font-size: .82rem; letter-spacing: .08em; margin-top: 10px; }
+.eyebrow { font-family: var(--mono); font-size: .72rem; text-transform: uppercase; letter-spacing: .2em; color: var(--mute); }
+.eyebrow::before { content: "— "; }
+.lead { margin: 36px 0 28px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px 26px; }
+.lead-text { font-size: 1.3rem; font-weight: 600; letter-spacing: -0.01em; line-height: 1.4; margin: 10px 0 8px; }
+.lead-text .dot { color: var(--mute); font-weight: 400; }
+.lead-sub { font-family: var(--mono); font-size: .8rem; color: var(--soft); margin: 0; }
+p { margin: .6em 0; }
+.item { margin: 1.5em 0 .3em; }
+.label { font-family: var(--mono); font-size: .78rem; font-weight: 500; letter-spacing: .1em; color: var(--accent-ink); margin-right: .2em; }
+strong { font-weight: 700; }
+em { font-style: normal; }
+ul { margin: .3em 0 .6em; padding-left: 1.2em; } li { margin: .15em 0; } li::marker { color: var(--mute); }
+li > p { margin: 0; }
+a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+a:hover { border-bottom-color: var(--accent); }
+mark { background: var(--tint); color: var(--ink); font-weight: 600; padding: .05em .35em; border-radius: 4px; }
+hr.rule { border: none; border-top: 1px solid var(--line); margin: 40px 0 8px; }
+h2.section { font-family: var(--mono); font-size: .74rem; font-weight: 400; text-transform: uppercase; letter-spacing: .2em; color: var(--mute); margin: 48px 0 14px; }
+h2.section::before { content: "— "; }
+.tw { overflow-x: auto; margin: .6em 0 1em; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+table { border-collapse: collapse; width: 100%; font-size: .86rem; }
+th, td { text-align: left; vertical-align: top; padding: .55em .9em; border-bottom: 1px solid var(--line); }
+tr:last-child td { border-bottom: none; }
+th { font-family: var(--mono); font-size: .68rem; font-weight: 400; text-transform: uppercase; letter-spacing: .14em; color: var(--mute); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px 22px; margin: 18px 0; }
+.card td:last-child { min-width: 15em; }
+.card .tw { border: none; border-radius: 0; margin: .4em 0 .8em; background: transparent; }
+.card p strong:only-child { font-family: var(--mono); font-size: .74rem; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--soft); }
+.focus-title { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.01em; margin: 28px 0 2px; }
+footer p { margin: .3em 0; } .credit { color: var(--soft); } footer a { color: inherit; }
+footer { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--mute); font-family: var(--mono); font-size: .72rem; letter-spacing: .04em; }
+@media print { body { padding: 0; font-size: 10.5pt; } .wrap { max-width: none; } .lead, .card, .tw, table { break-inside: avoid; } h2.section { break-after: avoid; } a { border: none; } }
+</style></head><body>
+<div class="wrap"><header class="masthead"><div class="eyebrow">Pre-market brief</div><h1>Situational Awareness</h1><div class="date">Tuesday, December 22, 2026</div></header>
+<section class="lead"><div class="eyebrow">Regime</div><p class="lead-text">QQQ Bear <span class='dot'>·</span> day 32 under the 200</p><p class="lead-sub">Other indexes: SPY Bear · IWM Bear · DJI Bear</p><p class="lead-sub">Pre-market at 9:05 AM ET (vs the Mon close): QQQ -1.3% · SPY -0.5% · IWM -0.4% · DJI (via DIA) -0.0% · VIX 17.76 at 9:05 AM (Mon close 16.99)</p></section>
+<p class="item"><span class="label">OVERNIGHT</span> · since the Mon close</p>
+<ul>
+<li><strong>Congress passes a bill tightening advanced AI-chip exports to China;</strong> chips lead the pre-market retreat - Nvidia -4.3%, AMD -4.7%, iShares Semiconductor ETF -3.9% before the open · <em><a href="https://leprivatebanker.com/2026/12/22/nasdaq-100-futures-fall-1-and-nvidia-slides-4-premarket-as-congress-clears-chip-export-curbs-threatening-a-fourth-straight-gain/" target="_blank" rel="noopener">Le Private Banker</a></em></li>
+<li><strong>China sharply rebukes the US chip export bill amid trade negotiations; Intel lower despite up to $22B in China AI-chip commitments</strong> · <em><a href="https://www.tipranks.com/news/stock-market-today-dec-22-futures-waver-as-house-advances-bill-to-curb-chinas-ai-chip-access" target="_blank" rel="noopener">Yahoo Finance / TipRanks</a></em></li>
+<li>Macro: Nov PCE (core forecast +0.2% m/m), Q3 GDP final (4.3%) and durable goods all land Wed Dec 23 8:30 am ET; Christmas Eve half day Thu, closed Fri · <em><a href="https://www.tradingview.com/economic-calendar/" target="_blank" rel="noopener">TradingView economic calendar</a></em></li>
+<li><strong>Global:</strong> Japan (Nikkei 225) -0.7% · <mark>Korea (KOSPI) -2.2%</mark> · <mark>Taiwan (TAIEX) -2.2%</mark> · Hong Kong (Hang Seng) +0.1% · China (Shanghai) -0.6% · Germany (DAX) +0.5% · France (CAC 40) +0.6% · UK (FTSE 100) +0.2% · Europe (STOXX 600) +0.4%<ul>
+<li>KOSPI -2.2% and Taiwan -2.2% in a global semiconductor sell-off triggered by the US AI-chip export bill · <em><a href="https://en.oninvest.com/article/nasdaq-futures-plummeted-amid-a-sell-off-in-chipmaker-stocks" target="_blank" rel="noopener">Oninvest (citing Bloomberg)</a></em></li>
+</ul>
+</li>
+<li><strong>Cross-asset:</strong> <strong>Oil $84.78 +3.9% · 10Y yield 5.026% +1.0bp · Dollar (DXY) 106.16 -0.0% · Bitcoin $45,173 +0.4%</strong></li>
+</ul>
+<p class="item"><span class="label">DRIVER</span></p>
+<ul>
+<li>The AI narrative still drives the market</li>
+</ul>
+<p class="item"><span class="label">CHARACTER</span></p>
+<ul>
+<li>Indexes are still in the bounce mode, led by AI / semis, sees pullback as congress passes a bill tightening advanced AI-chip exports to China, watch closely whether the sell continues or got bought</li>
+<li>Short week ahead with most economic data on Wednesday 12/23 with half day on 12/24 and market close on 12/25</li>
+</ul>
+<p class="item"><span class="label">THEMES</span></p>
+<ul>
+<li>ON: HACK (Cybersecurity) ★, UFO (Space) ★, SHLD (Defense tech) ★, MEME (Meme stocks), SMH (Semiconductors), IGPT (AI &amp; next-gen software)</li>
+<li>OFF: IBIT (Bitcoin), GDX (Gold miners), KRE (Regional banks), ITB (Homebuilders), MSOS (Cannabis)</li>
+</ul>
+<p class="item"><span class="label">CATALYSTS</span> · no major US data today · next: Personal Spending Wed 8:30 · 1 reporters over $20B today (see Earnings)</p>
+<hr class="rule">
+<p class="item"><span class="label">EXPOSURE</span> · <strong>Preservation mode · cash is king</strong></p>
+<p class="item"><span class="label">HUNTING</span> · SOH</p>
+<p class="item"><span class="label">FOCUS</span> · SOH</p>
+<p class="item"><span class="label">CURRENT POSITIONS</span><br />
+Remaining: NTSK 70%, S 70%,ALSK 50%, NKE 100%, UNH 20%<br />
+Exited remaining (70%) CBRS as SMH shows weakness on 12/21</p>
+<h2 class="section">Economic calendar · high importance (ET)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Day</th>
+<th>Time</th>
+<th>Event</th>
+<th>Actual</th>
+<th>Forecast</th>
+<th>Previous</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wed Dec 23</td>
+<td>8:30</td>
+<td>Personal Spending MoM</td>
+<td>–</td>
+<td>0.3%</td>
+<td>0.3%</td>
+</tr>
+<tr>
+<td>Wed Dec 23</td>
+<td>8:30</td>
+<td>Core PCE Price Index MoM</td>
+<td>–</td>
+<td>0.2%</td>
+<td>0.3%</td>
+</tr>
+<tr>
+<td>Wed Dec 23</td>
+<td>8:30</td>
+<td>Personal Income MoM</td>
+<td>–</td>
+<td>0.3%</td>
+<td>0.7%</td>
+</tr>
+<tr>
+<td>Wed Dec 23</td>
+<td>8:30</td>
+<td>GDP Growth Rate QoQ Final</td>
+<td>–</td>
+<td>4.3%</td>
+<td>2.2%</td>
+</tr>
+<tr>
+<td>Wed Dec 23</td>
+<td>8:30</td>
+<td>Durable Goods Orders MoM</td>
+<td>–</td>
+<td>-0.6%</td>
+<td>0.2%</td>
+</tr>
+</tbody>
+</table></div>
+<h2 class="section">Earnings today · 2 reporting (market cap ≥ $300M; <mark>highlighted</mark> = over $20B)</h2>
+<ul>
+<li><strong>After the Mon close, reported (0):</strong> none</li>
+<li><strong>Before the open, already reported (1):</strong> <mark>PAYX $38B</mark></li>
+<li><strong>Before the open, not out yet (0):</strong> none</li>
+<li><strong>After the close (1):</strong> KBH</li>
+<li><strong>Time not set (0):</strong> none</li>
+</ul>
+<p><strong>Reported since the last close, over $20B · headline</strong></p>
+<ul>
+<li><strong>PAYX</strong> · <a href="https://www.tradingview.com/news/DJN_DN20261222002424_20261222002628:0-paychex-now-sees-fy27-adjusted-eps-growth-of-8-9-vs-prior-view-7-9-payx/" target="_blank" rel="noopener">Paychex Now Sees FY27 Adjusted EPS Growth of 8%-9% Vs Prior View 7%-9%</a></li>
+</ul>
+<p><strong>Rest of the week</strong> (largest first)</p>
+<footer><p class="credit">Inspired by Stockbee (<a href="https://x.com/PradeepBonde" target="_blank" rel="noopener">@PradeepBonde</a>), Sean Sharpe (<a href="https://x.com/BornInvestor" target="_blank" rel="noopener">@BornInvestor</a>), J Law (<a href="https://x.com/JLawStock" target="_blank" rel="noopener">@JLawStock</a>), Jeff Sun (<a href="https://x.com/jfsrev" target="_blank" rel="noopener">@jfsrev</a>) and Clement Ang (<a href="https://x.com/Clement_Ang17" target="_blank" rel="noopener">@Clement_Ang17</a>)</p><p>Data: Massive (daily prices: phase, bounce, themes) · TradingView (pre-market quotes, economic calendar, stock news) · StockAnalysis (earnings calendar, while TradingView earnings data is down) · overnight headlines from the linked sources · Informational only, not investment advice.</p></footer></div>
+</body></html>
